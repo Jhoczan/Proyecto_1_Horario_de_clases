@@ -1,0 +1,124 @@
+/* --- 1. ESTRUCTURA GENERAL Y LAYOUT (Basado en tu ejemplo) --- */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecera {
+    background-color: rgba(67, 67, 218, 0.75); /* Azul de tu ejemplo */
+    color: white;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+.cuerpo {
+    flex-grow: 1; /* Hace que el cuerpo ocupe el espacio disponible */
+    border: solid white 5px;
+}
+
+.menu {
+    background-color: rgba(7, 70, 187, 0.7); /* Azul oscuro de tu ejemplo */
+    padding: 20px 15px;
+}
+
+.btn-menu {
+    background-color: rgba(0, 0, 0, 0.212);
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background-color 0.2s;
+}
+
+.btn-menu:hover {
+    background-color: rgba(137, 43, 226, 0.3); /* Morado de tu ejemplo */
+}
+
+.contenido-principal {
+    padding: 2rem;
+}
+
+.pie {
+    background-color: rgb(37, 37, 112);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+/* --- 2. ESTILOS DEL CALENDARIO (Adaptados al nuevo diseño) --- */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+.calendar-header h2 {
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.table-bordered {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.table thead th {
+    background-color: #f0f2f5;
+    border-bottom: 2px solid #d9d9d9;
+    color: #333;
+    font-weight: 600;
+}
+
+.calendar-day {
+    aspect-ratio: 5 / 4;
+    min-height: 100px;
+    padding: 0.5rem;
+    vertical-align: top;
+    display: flex;
+    flex-direction: column;
+}
+
+.empty-day { background-color: #f8f9fa; }
+
+.day-number {
+    align-self: flex-end;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.today {
+    background-color: rgba(67, 67, 218, 0.1); /* Azul claro de la cabecera */
+}
+.today .day-number {
+    background-color: #4343da; /* Azul sólido de la cabecera */
+    color: white;
+    border-radius: 50%;
+    padding: 0.2em 0.5em;
+    font-weight: bold;
+}
+
+.events-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+.events-container::-webkit-scrollbar { width: 5px; }
+.events-container::-webkit-scrollbar-thumb { background-color: #ced4da; border-radius: 10px; }
+
+.event {
+    font-size: 0.75em;
+    padding: 3px 6px;
+    margin-top: 4px;
+    border-radius: 4px;
+    color: #fff;
+    background-color: rgb(98, 37, 148); /* Morado de tu botón 'submit' */
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
